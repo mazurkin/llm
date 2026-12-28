@@ -1,0 +1,37 @@
+#!/bin/bash
+
+set -o errexit
+set -o nounset
+set -o pipefail
+set -o monitor
+set -o noglob
+
+SCRIPT_DIR=$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")
+declare -r -x SCRIPT_DIR
+
+# llama.cpp model cache
+export LLAMA_CACHE="${SCRIPT_DIR}/model"
+
+# llama.cpp build folder
+LLAMA_BUILD="/home/nick/work/eden/conda/llamacpp/llamacpp/build"
+
+exec "${LLAMA_BUILD}/bin/llama-server" \
+  -hf "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS" \
+  -ot per_layer_token_embd=CPU \
+  --alias qwen4-local \
+  --load-mode mmap \
+  --lazy-mode on \
+  --n-gpu-layers 99 \
+  --n-cpu-moe 30 \
+  --ctx-size 131072 \
+  --flash-attn on \
+  --cache-type-k q8_0 \
+  --cache-type-v q8_0 \
+  --parallel 1 \
+  --jinja \
+  --host 127.0.0.1 \
+  --port 8080 \
+  --temp 1.0 \
+  --top-p 0.95 \
+  --top-k 20 \
+  --min-p 0.0
