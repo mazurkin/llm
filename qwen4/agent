@@ -9,8 +9,8 @@ set -o noglob
 SCRIPT_DIR=$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")
 declare -r -x SCRIPT_DIR
 
-unset ANTHROPIC_API_KEY
-export ANTHROPIC_AUTH_TOKEN="llama-cpp"
+export ANTHROPIC_API_KEY=""
+export ANTHROPIC_AUTH_TOKEN="xyz"
 
 export ANTHROPIC_BASE_URL="http://localhost:8080"
 
@@ -19,7 +19,7 @@ export ANTHROPIC_DEFAULT_SONNET_MODEL="qwen4-local"
 export ANTHROPIC_DEFAULT_OPUS_MODEL="qwen4-local"
 export ANTHROPIC_DEFAULT_HAIKU_MODEL="qwen4-local"
 
-export CLAUDE_CODE_AUTO_COMPACT_WINDOW=140000
+export CLAUDE_CODE_AUTO_COMPACT_WINDOW=100000
 
 export CLAUDE_CODE_SUBAGENT_MODEL="qwen4-local"
 export CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1
@@ -32,7 +32,7 @@ export CLAUDE_CONFIG_DIR="${SCRIPT_DIR}/claude"
 exec claude \
     --name "qwen4-local" \
     --output-format text \
-    --permission-mode default \
+    --permission-mode plan \
     --model sonnet \
     --effort low \
     "$@"
