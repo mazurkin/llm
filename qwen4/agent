@@ -19,17 +19,20 @@ export ANTHROPIC_DEFAULT_SONNET_MODEL="qwen4-local"
 export ANTHROPIC_DEFAULT_OPUS_MODEL="qwen4-local"
 export ANTHROPIC_DEFAULT_HAIKU_MODEL="qwen4-local"
 
-export CLAUDE_CODE_AUTO_COMPACT_WINDOW=100000
+export CLAUDE_CODE_AUTO_COMPACT_WINDOW=140000
 
 export CLAUDE_CODE_SUBAGENT_MODEL="qwen4-local"
 export CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1
 export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
 export CLAUDE_CODE_AUTO_MODE_SERVER=0
 
+export CLAUDE_CONFIG_DIR="${SCRIPT_DIR}/claude"
+
 # run Claude Code
 exec claude \
     --name "qwen4-local" \
     --output-format text \
+    --permission-mode default \
     --model sonnet \
     --effort low \
     "$@"

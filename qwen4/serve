@@ -24,15 +24,16 @@ exec "${LLAMA_BUILD}/bin/llama-server" \
   --alias "qwen4-local" \
   --load-mode mmap \
   --lazy-mode on \
-  --threads 4 \
+  --no-mmproj-offload \
+  --threads 8 \
   --n-gpu-layers 99 \
   --n-cpu-moe 32 \
   --override-tensor per_layer_token_embd=CPU \
-  --ctx-size 131072 \
+  --ctx-size 163840 \
   --flash-attn on \
   --cache-type-k q8_0 \
   --cache-type-v q8_0 \
-  --cache-ram 16384 \
+  --cache-ram 4096 \
   --parallel 1 \
   --jinja \
   --host 127.0.0.1 \
