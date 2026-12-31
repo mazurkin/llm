@@ -32,13 +32,16 @@ exec "${LLAMA_BUILD}/bin/llama-server" \
   --fit off \
   --n-gpu-layers all \
   --n-cpu-moe 40 \
-  --moe-cache-mib 4200 \
+  --moe-cache-mib 3500 \
   --moe-cache-cpu-share 0.5 \
   --override-tensor per_layer_token_embd=CPU \
   --ctx-size 131072 \
+  --ubatch-size 2048 \
+  --batch-size 2048 \
   --spec-type draft-mtp,ngram-mod \
   --spec-draft-n-max 3 \
   --spec-draft-p-min 0.5 \
+  --spec-draft-n-ubatch 512 \
   --flash-attn on \
   --cache-type-k q8_0 \
   --cache-type-v q8_0 \
