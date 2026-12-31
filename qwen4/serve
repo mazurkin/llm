@@ -28,13 +28,17 @@ exec "${LLAMA_BUILD}/bin/llama-server" \
   --image-min-tokens 1024 \
   --image-max-tokens 4096 \
   --threads 8 \
+  --threads-batch 16 \
   --fit off \
   --n-gpu-layers all \
-  --n-cpu-moe 32 \
+  --n-cpu-moe 40 \
+  --moe-cache-mib 4200 \
+  --moe-cache-cpu-share 0.5 \
   --override-tensor per_layer_token_embd=CPU \
   --ctx-size 131072 \
   --spec-type draft-mtp \
   --spec-draft-n-max 3 \
+  --spec-draft-p-min 0.5 \
   --flash-attn on \
   --cache-type-k q8_0 \
   --cache-type-v q8_0 \
