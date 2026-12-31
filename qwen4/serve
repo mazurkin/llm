@@ -36,7 +36,7 @@ exec "${LLAMA_BUILD}/bin/llama-server" \
   --moe-cache-cpu-share 0.5 \
   --override-tensor per_layer_token_embd=CPU \
   --ctx-size 131072 \
-  --spec-type draft-mtp \
+  --spec-type draft-mtp,ngram-mod \
   --spec-draft-n-max 3 \
   --spec-draft-p-min 0.5 \
   --flash-attn on \
